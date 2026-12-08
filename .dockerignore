@@ -1,1 +1,13 @@
-
+.git
+.github
+.docker
+node_modules
+vendor
+tests
+.env
+.env.*
+*.log
+files/*
+!files/.gitkeep
+config/config_db.php
+config/glpicrypt.key
