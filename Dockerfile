@@ -32,11 +32,10 @@ RUN printf '%s\n' \
       '<VirtualHost *:8080>' \
       '  DocumentRoot /var/www/glpi/public' \
       '  CustomLog "|/bin/cat" combined' \
+      '  SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1' \
       '  <Directory /var/www/glpi/public>' \
       '    Require all granted' \
       '    RewriteEngine On' \
-      '    RewriteCond %{HTTP:Authorization} ^(.+)$' \
-      '    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]' \
       '    RewriteCond %{REQUEST_FILENAME} !-f' \
       '    RewriteRule ^(.*)$ index.php [QSA,L]' \
       '  </Directory>' \
