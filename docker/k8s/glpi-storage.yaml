@@ -1,0 +1,13 @@
+# Sdilene perzistentni uloziste pro GLPI (config, files, plugins, marketplace).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: glpi-data
+  namespace: conseq
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs
+  resources:
+    requests:
+      storage: 5Gi
