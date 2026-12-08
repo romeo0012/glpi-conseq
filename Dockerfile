@@ -17,14 +17,15 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /var/www/glpi
 COPY . .
-# Skript "patch" v composer.json aplikuje zaplatu i na dev balicek mikey179/vfsstream,
-# proto se nejdriv nainstaluji i dev zavislosti a pak se odstrani (bez skriptu).
+# Skript "patch" v composer.json aplikuje zaplatu i na dev balicek mikey179/vfsstream a
+# npm run build vola prikaz tools:*, ktery potrebuje dev autoload (Glpi\Tools\).
+# Proto se vse sestavi s dev zavislostmi a teprve potom se odstrani (bez skriptu).
 RUN composer install --optimize-autoloader --no-interaction --no-progress \
-    && composer install --no-dev --no-scripts --optimize-autoloader --no-interaction --no-progress \
     && npm ci \
     && npm run build \
     && php bin/console locales:compile \
-    && rm -rf node_modules .git .github tests
+    && composer install --no-dev --no-scripts --optimize-autoloader --no-interaction --no-progress \
+    && rm -rf node_modules .git .github tests tools
 
 FROM base AS runtime
 RUN printf '%s\n' \
