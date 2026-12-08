@@ -17,7 +17,10 @@ RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /var/www/glpi
 COPY . .
-RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
+# Skript "patch" v composer.json aplikuje zaplatu i na dev balicek mikey179/vfsstream,
+# proto se nejdriv nainstaluji i dev zavislosti a pak se odstrani (bez skriptu).
+RUN composer install --optimize-autoloader --no-interaction --no-progress \
+    && composer install --no-dev --no-scripts --optimize-autoloader --no-interaction --no-progress \
     && npm ci \
     && npm run build \
     && php bin/console locales:compile \
