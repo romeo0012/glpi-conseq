@@ -3,7 +3,6 @@
 .docker
 node_modules
 vendor
-tests
 .env
 .env.*
 *.log
