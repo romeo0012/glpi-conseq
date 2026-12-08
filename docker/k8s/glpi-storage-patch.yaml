@@ -1,0 +1,26 @@
+# Strategic merge patch pro Deployment glpi-conseq:
+#   kubectl patch deployment glpi-conseq -n conseq --patch-file docker/k8s/glpi-storage-patch.yaml
+spec:
+  template:
+    spec:
+      securityContext:
+        fsGroup: 33
+      containers:
+        - name: app
+          volumeMounts:
+            - name: glpi-data
+              mountPath: /var/www/glpi/config
+              subPath: config
+            - name: glpi-data
+              mountPath: /var/www/glpi/files
+              subPath: files
+            - name: glpi-data
+              mountPath: /var/www/glpi/plugins
+              subPath: plugins
+            - name: glpi-data
+              mountPath: /var/www/glpi/marketplace
+              subPath: marketplace
+      volumes:
+        - name: glpi-data
+          persistentVolumeClaim:
+            claimName: glpi-data
