@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 FROM php:8.3-apache-bookworm AS base
-COPY --from=mlocati/docker-php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions gd intl mysqli zip bcmath opcache exif ldap bz2 \
     && a2enmod rewrite headers \
     && a2dissite 000-default \
