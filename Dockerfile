@@ -24,7 +24,7 @@ COPY . .
 RUN for i in 1 2 3 4 5; do composer install --optimize-autoloader --no-interaction --no-progress && break; if [ "$i" = 5 ]; then exit 1; fi; echo "composer install selhal, pokus $i, opakuji"; sleep 15; done \
     && npm ci \
     && npm run build \
-    && php bin/console locales:compile \
+    && php bin/console locales:compile --allow-superuser \
     && composer install --no-dev --no-scripts --optimize-autoloader --no-interaction --no-progress \
     && rm -rf node_modules .git .github tests tools
 
