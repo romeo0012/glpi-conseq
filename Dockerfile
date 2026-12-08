@@ -20,7 +20,8 @@ COPY . .
 # Skript "patch" v composer.json aplikuje zaplatu i na dev balicek mikey179/vfsstream a
 # npm run build vola prikaz tools:*, ktery potrebuje dev autoload (Glpi\Tools\).
 # Proto se vse sestavi s dev zavislostmi a teprve potom se odstrani (bez skriptu).
-RUN composer install --optimize-autoloader --no-interaction --no-progress \
+# Stahovani z codeberg.org obcas konci timeoutem, proto se composer install opakuje.
+RUN for i in 1 2 3 4 5; do composer install --optimize-autoloader --no-interaction --no-progress && break; if [ "$i" = 5 ]; then exit 1; fi; echo "composer install selhal, pokus $i, opakuji"; sleep 15; done \
     && npm ci \
     && npm run build \
     && php bin/console locales:compile \
