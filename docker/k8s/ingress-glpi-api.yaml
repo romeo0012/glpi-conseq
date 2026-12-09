@@ -3,9 +3,10 @@
 # Autorizaci zajistuje samotne GLPI: OAuth2 (api.php, High-Level API) a
 # app-token + user-token (apirest.php, puvodni REST API).
 # Delsi cesta (/api.php, /apirest.php) ma v nginx prednost pred cestou / v ingressu glpi-conseq.
+# pathType ImplementationSpecific: webhook ingress-nginx odmita Prefix s teckou v ceste;
+# nginx ji zpracuje jako prefix (bez regularnich vyrazu).
 # TLS secret glpi-conseq-tls vytvari cert-manager pro ingress glpi-conseq, zde se jen pouzije.
-# Pouziti: kubectl apply -f k8s/ingress-glpi-api.yaml
-
+# Pouziti: kubectl apply -f docker/k8s/ingress-glpi-api.yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -21,14 +22,14 @@ spec:
       http:
         paths:
           - path: /api.php
-            pathType: Prefix
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: glpi-conseq
                 port:
                   number: 80
           - path: /apirest.php
-            pathType: Prefix
+            pathType: ImplementationSpecific
             backend:
               service:
                 name: glpi-conseq
