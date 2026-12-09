@@ -5,6 +5,7 @@
 # Delsi cesta (/api.php, /apirest.php) ma v nginx prednost pred cestou / v ingressu glpi-conseq.
 # TLS secret glpi-conseq-tls vytvari cert-manager pro ingress glpi-conseq, zde se jen pouzije.
 # Pouziti: kubectl apply -f k8s/ingress-glpi-api.yaml
+
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
