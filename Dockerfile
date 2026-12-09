@@ -38,6 +38,7 @@ RUN printf '%s\n' \
       '  DocumentRoot /var/www/glpi/public' \
       '  CustomLog "|/bin/cat" combined' \
       '  SetEnvIf Authorization "(.+)" HTTP_AUTHORIZATION=$1' \
+      '  SetEnvIf X-Auth-Request-User "(.+)" GLPI_SSO_USER=$1' \
       '  <Directory /var/www/glpi/public>' \
       '    Require all granted' \
       '    RewriteEngine On' \
