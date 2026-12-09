@@ -2,6 +2,7 @@
 # Hlavicka X-Auth-Request-Preferred-Username nese prihlasovaci jmeno; Apache z ni
 # nastavuje promennou GLPI_SSO_USER (viz Dockerfile).
 # Pouziti: kubectl apply -f k8s/ingress-glpi.yaml
+
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
