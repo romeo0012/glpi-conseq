@@ -1,0 +1,82 @@
+# Validacni proxy pro GLPI API: kontroluje pozadavky (a odpovedi) proti OpenAPI specifikaci GLPI
+# a validni volani preposila na sluzbu glpi-conseq. Nevalidni volani vrati 4xx/422 s popisem chyby.
+# Pouziva Stoplight Prism v rezimu proxy (--errors = nevalidni pozadavek/odpoved je chyba).
+# Specifikace se nacte pri startu z GLPI (cluster-interni adresa, bez ingressu a bez prihlaseni).
+# Zmena verze API: upravte SPEC_URL nize a UPSTREAM, pak kubectl rollout restart.
+# Pouziti: kubectl apply -f docker/k8s/openapi-validator.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openapi-validator
+  namespace: conseq
+  labels:
+    app: openapi-validator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: openapi-validator
+  template:
+    metadata:
+      labels:
+        app: openapi-validator
+    spec:
+      nodeSelector:
+        bc-role: app
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: prism
+          image: stoplight/prism:5.8.1
+          args:
+            - proxy
+            - --host
+            - 0.0.0.0
+            - --port
+            - "4010"
+            - --errors
+            - http://glpi-conseq.conseq.svc.cluster.local/api.php/v3.0.0/doc.json
+            - http://glpi-conseq.conseq.svc.cluster.local
+          ports:
+            - name: http
+              containerPort: 4010
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openapi-validator
+  namespace: conseq
+  labels:
+    app: openapi-validator
+spec:
+  selector:
+    app: openapi-validator
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
