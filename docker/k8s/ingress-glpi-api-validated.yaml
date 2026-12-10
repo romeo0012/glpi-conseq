@@ -1,0 +1,32 @@
+# Doplnek k ingressu glpi-conseq-api: volani na /api.php/v3.0.0 jdou pres validacni proxy
+# (openapi-validator), ktera je kontroluje proti OpenAPI specifikaci GLPI.
+# Ostatni cesty (/api.php/token, /api.php/doc..., /apirest.php) zustavaji primo na GLPI
+# v ingressu glpi-conseq-api. Delsi cesta ma v nginx prednost.
+# Nutne: nejdriv aplikovat docker/k8s/openapi-validator.yaml.
+# pathType ImplementationSpecific: webhook ingress-nginx odmita Prefix s teckou v ceste.
+# Pouziti: kubectl apply -f docker/k8s/ingress-glpi-api-validated.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: glpi-conseq-api-validated
+  namespace: conseq
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 25m
+    nginx.ingress.kubernetes.io/proxy-buffer-size: 16k
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: glpi.193.86.109.174.sslip.io
+      http:
+        paths:
+          - path: /api.php/v3.0.0
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: openapi-validator
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - glpi.193.86.109.174.sslip.io
+      secretName: glpi-conseq-tls
