@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fa8b4715152eb4edd064e449d369a851",
+    "content-hash": "16a3d2d2dae808fb0dc08c26b72c0d19",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -3104,16 +3104,16 @@
         },
         {
             "name": "matomo/device-detector",
-            "version": "6.5.2",
+            "version": "6.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/matomo-org/device-detector.git",
-                "reference": "e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a"
+                "reference": "7c5be3324df38e135d6be7aa3b3eea3fb4fb52be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a",
-                "reference": "e83ce7a97f05d8ee3e1eee7ea77a73b3bdfebd9a",
+                "url": "https://api.github.com/repos/matomo-org/device-detector/zipball/7c5be3324df38e135d6be7aa3b3eea3fb4fb52be",
+                "reference": "7c5be3324df38e135d6be7aa3b3eea3fb4fb52be",
                 "shasum": ""
             },
             "require": {
@@ -3130,10 +3130,11 @@
                 "phpunit/phpunit": "^8.5.2 || ^9 || ^10 || ^11 || ^12 || ^13",
                 "psr/cache": "^1.0.1 || ^2.0 || ^3.0",
                 "psr/simple-cache": "^1.0.1 || ^2.0 || ^3.0",
-                "slevomat/coding-standard": "<8.16.0",
+                "slevomat/coding-standard": "^8.15.0",
                 "symfony/yaml": "^5.4 || ^6.4 || ^7.4 || ^8.0"
             },
             "suggest": {
+                "ext-memcached": "Required to use the memcache cache driver.",
                 "ext-yaml": "Necessary for using the Pecl YAML parser"
             },
             "type": "library",
@@ -3169,7 +3170,7 @@
                 "source": "https://github.com/matomo-org/matomo",
                 "wiki": "https://developer.matomo.org/"
             },
-            "time": "2026-09-29T12:42:03+00:00"
+            "time": "2026-12-18T14:30:58+00:00"
         },
         {
             "name": "mexitek/phpcolors",
@@ -13432,8 +13433,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
+            "time": "2026-11-19T10:31:11+00:00"
         },
         {
             "name": "phpstan/phpstan-deprecation-rules",
@@ -16259,5 +16259,5 @@
     "platform-overrides": {
         "php": "8.3.99"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
